@@ -20,7 +20,7 @@ const STEPS := [
 	["MOVE", "WASD slips you around incoming spells."],
 	["QUICKCAST", "Press 1–4 to fire the highlighted spell instantly."],
 	["SHIFT", "Tap SHIFT to swap between your two spell pages."],
-	["CHANT", "SPACE, then type the gold runes and press ENTER. The 1.6s hold and direct hits make it a real risk. Half-typed still fizzles at ×0.5. Hold RMB / LT for assisted overcast."],
+	["CHANT", "SPACE, then type the gold runes. The spell loads by itself; LEFT CLICK releases it."],
 ]
 
 
@@ -122,12 +122,12 @@ func _render() -> void:
 	var data: Array = STEPS[step]
 	_title.text = "PREPARE" if step == 1 and Game.cast_mode == Game.CAST_CHANT else str(data[0])
 	if step == 1 and Game.cast_mode == Game.CAST_CHANT:
-		_body.text = "Hold LB and aim with RS, release to prepare. Press A/B/X/Y for each word. BACK cancels; START pauses." if Game.input_mode == "pad" else "Press 1–4 to prepare, then type the ghost runes and press ENTER. ESC cancels."
+		_body.text = "Hold LB and aim with RS, release to prepare. Press A, B, X for the words in order, then RT to release. BACK cancels." if Game.input_mode == "pad" else "Press 1–4, then type the ghost runes. The spell loads by itself: aim and LEFT CLICK to release. ESC cancels."
 	elif step == 3:
 		if Game.cast_mode == Game.CAST_CHANT:
-			_body.text = "Press A/B/X/Y for each word. BACK cancels; START pauses; direct hits interrupt. Hold LT for assisted overcast." if Game.input_mode == "pad" else "Type the gold runes and press ENTER. ESC cancels; direct hits interrupt. Hold RMB for assisted overcast."
+			_body.text = "Load a full spell, then RT to release. Hits break a chant but not a loaded spell. No typing? Hold LT, then let go." if Game.input_mode == "pad" else "Load a full spell, then LEFT CLICK. Hits break a chant but not a loaded spell. No typing? Hold F / RMB, then let go."
 		else:
-			_body.text = "Type the gold runes and press ENTER. ESC cancels; direct hits interrupt. Hold RMB / LT for assisted overcast."
+			_body.text = "Hold LT to charge, then let go. Hits break the charge." if Game.input_mode == "pad" else "SPACE, type the gold runes, then LEFT CLICK to release. Hits break a chant. No typing? Hold F / RMB, then let go."
 	else:
 		_body.text = str(data[1])
 	_count.text = "%d/%d" % [step + 1, STEPS.size()]

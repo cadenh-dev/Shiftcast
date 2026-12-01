@@ -667,10 +667,10 @@ func _refresh_chant() -> void:
 		var primed_spell := player.get_primed_spell()
 		if primed_spell == null:
 			return
-		_chant_title.text = "PRIMED  Â·  %s  Ã—%.1f" % [primed_spell.display_name(), SpellDef.OVERCAST_MULT]
+		_chant_title.text = "PRIMED  ·  %s  ×%.1f" % [primed_spell.display_name(), SpellDef.OVERCAST_MULT]
 		_chant_title.add_theme_color_override("font_color", UIKit.spell_color(primed_spell))
 		_chant_text.text = "[color=#ffd166]READY[/color]"
-		_chant_hint.text = "LEFT CLICK / SPACE TO RELEASE  Â·  ESC DISCARD"
+		_chant_hint.text = "AIM  ·  RT TO RELEASE  ·  BACK DISCARD" if Game.input_mode == "pad" else "AIM  ·  LEFT CLICK / SPACE TO RELEASE  ·  ESC DISCARD"
 		_chant_progress.value = clampf(player.primed_remaining / Wizard.PRIMED_LIMIT, 0.0, 1.0)
 		_chant_zone.visible = false
 		return

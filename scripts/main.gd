@@ -621,7 +621,7 @@ func _run_round_flow() -> void:
 	await _wait(1.5)
 	if not round_running:
 		return
-	hud.announce("SHIFT!", "Quickcast with 1–4.  Chant to overcast.", UIKit.GOLD, 0.55)
+	hud.announce("SHIFT!", "Chant to load a spell.  Aim to release it." if Game.cast_mode == Game.CAST_CHANT else "Quickcast with 1–4.  Chant to overcast.", UIKit.GOLD, 0.55)
 	await _wait(0.8)
 	if not round_running:
 		return
