@@ -135,7 +135,7 @@ func _build_how_overlay() -> Control:
 
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(680, 0)
-	box.add_theme_constant_override("separation", 10)
+	box.add_theme_constant_override("separation", 7)
 	panel.add_child(box)
 
 	var title := UIKit.heading("HOW TO PLAY", 38, UIKit.INK)
@@ -146,11 +146,10 @@ func _build_how_overlay() -> Control:
 
 	var lines := [
 		["BUILD", "Both duelists start with the Apprentice Wand and the same spellbook. Win rounds to earn boons."],
-		["MOVE", "WASD moves. The mouse aims. Stay inside the glowing ring."],
+		["MOVE", "WASD moves, the mouse aims, and SHIFT swaps spell pages."],
 		["CAST MODE", "CHANT ONLY is the default: press 1–4 and type the ghosted runes. You are rooted while chanting; ESC cancels. CLASSIC adds instant quickcasts on 1–4. On controller, hold LB, pick a slot with RS and let go, then press A, B, X for the words in order."],
 		["CHANT", "A finished chant LOADS the spell. Move freely and aim, then LEFT CLICK, SPACE or RT releases it for ×2.4 damage. Unused spells fade after 6s. Hits break a chant but not a loaded spell. Clicking early, once half typed and charged, fires a ×0.5 FIZZLE."],
 		["NO TYPING", "Hold F, RIGHT MOUSE or LT to charge a spell, then let go. Let go inside the gold window for a PERFECT cast."],
-		["SHIFT", "SHIFT or RB swaps between your two spell pages."],
 		["MODIFY", "Runes combine one element, one form, and one modifier. TRACK makes every projectile seek the rival — Fire + TRACK is a seeking bolt."],
 		["DRAFT", "After each round the loser picks a boon first. Cards change your wand, add runes, or boost stats, and persist for the match."],
 		["WIN", "First wizard to take three rounds wins. The arena element shifts every round and empowers matching spells by 15%."],

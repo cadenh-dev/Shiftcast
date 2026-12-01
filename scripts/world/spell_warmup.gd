@@ -155,5 +155,8 @@ func _build_keepalive(parent: Node3D) -> void:
 	label.no_depth_test = true
 	label.pixel_size = 0.005
 	label.modulate = Color(1, 1, 1, 0.0)
+	# The outline defaults to opaque black and draws through the floor. Keep it
+	# just above zero: invisible, but the outline surface is still built.
+	label.outline_modulate = Color(0, 0, 0, 0.004)
 	label.position = Vector3(0.0, -0.6, 0.2)
 	keep.add_child(label)
