@@ -6,9 +6,12 @@
 
 A 2.5D wizard duel for [Game Off 2026](https://itch.io/jam/game-off-2026) (theme: **SHIFT**).
 Start with the **Apprentice Wand**, win three rounds, and draft a boon after each
-round — the loser picks first. Quickcast with the number keys, or plant your feet
-and **type the incantation** to overcast. Boons change your wand, your spellbook,
-and your stats for the rest of the match.
+round — the loser picks first. **Type an incantation** to load a spell, then move,
+aim and release it. Boons change your wand, your spellbook, and your stats for
+the rest of the match. Duel an AI rival or play **online 1v1**.
+
+**How it uses SHIFT:** the arena's element shifts between rounds, boons shift your
+build, and the Shift key swaps your spell page.
 
 Made with Godot 4.7.2. Browser-first, procedural art, no external gameplay assets.
 
@@ -16,7 +19,12 @@ Made with Godot 4.7.2. Browser-first, procedural art, no external gameplay asset
 
 ## Play
 
-> Web build: **TODO** — upload `dist/shiftcast-web.zip` to itch.io (see `docs/ITCH.md`).
+SHIFTCAST runs in the browser and is made for
+[Game Off 2026](https://itch.io/jam/game-off-2026) on itch.io. To run it from
+source, see [Develop](#develop). Submission notes are in
+[`docs/ITCH.md`](docs/ITCH.md).
+
+![SHIFTCAST gameplay](docs/media/screenshot-1.png)
 
 **Media:** cover, GIF, and screenshots live in [`docs/media/`](docs/media/).
 
@@ -150,6 +158,10 @@ python -m http.server 8060 --directory build/web
 
 Threads are **off** so the build runs on itch.io without COOP/COEP headers.
 
+Online play uses GD-Sync, and its API keys are not in this repository. Everything
+else works without them. To build with online play, add your own keys as
+described in [`docs/ONLINE_MULTIPLAYER.md`](docs/ONLINE_MULTIPLAYER.md).
+
 ---
 
 ## Structure
@@ -158,7 +170,8 @@ Threads are **off** so the build runs on itch.io without COOP/COEP headers.
 scripts/core/     rune data, spell math, global game state
 scripts/world/    procedural arena, wizard, projectiles, walls, VFX
 scripts/ai/       rival state machine and wand archetypes
-scripts/ui/       title, boon draft, HUD, results
+scripts/net/      online 1v1: transports, session, host-run match
+scripts/ui/       title, online lobby, boon draft, HUD, results
 scripts/debug/    headless combat / flow / lifetime / AI tests
 design/           game design and jam plan
 ```
@@ -178,4 +191,13 @@ not committed and must not be redistributed.
   (see `assets/fonts/OFL-*.txt`).
 - Audio: synthesized procedurally at startup (SFX, chant ladder, adaptive music
   bed) into `AudioStreamWAV` banks — no third-party samples.
+- Online play: [GD-Sync](https://www.gd-sync.com/) 1.0.2, BSD license (see
+  `addons/GD-Sync/LICENSE`).
 - Everything else is procedural or generated in-engine.
+
+## AI use
+
+AI coding assistants were used extensively to make SHIFTCAST: for the game code
+(including the code that draws the visuals and synthesizes the sound, music and
+voices), tests, design documents and written text. The team directed the work and
+made the design decisions. No AI image, music or voice generator was used.

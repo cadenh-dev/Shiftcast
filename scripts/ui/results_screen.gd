@@ -76,7 +76,7 @@ func _ready() -> void:
 	menu.pressed.connect(func() -> void: menu_pressed.emit())
 	box.add_child(menu)
 
-	var hint := UIKit.label("Tip: your spellbook persists between rematches. Tweak it from the menu.", 13, UIKit.DIM)
+	var hint := UIKit.label("Every match starts fresh with the Apprentice Wand. Boons last one match.", 13, UIKit.DIM)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -64
